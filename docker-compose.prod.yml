@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tgeip_web_prod
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://tgeip_admin:secure_password_here@db:5432/tgeip_prod
+      - NEXT_PUBLIC_API_URL=https://tgeip.gov.in/api
+      - JWT_SECRET=generate_a_secure_random_string_here
+    expose:
+      - "3000"
+    networks:
+      - tgeip_net
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:15-alpine
+    container_name: tgeip_db_prod
+    restart: always
+    environment:
+      POSTGRES_USER: tgeip_admin
+      POSTGRES_PASSWORD: secure_password_here
+      POSTGRES_DB: tgeip_prod
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - tgeip_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tgeip_admin -d tgeip_prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  proxy:
+    image: nginx:alpine
+    container_name: tgeip_proxy_prod
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/certbot/conf:/etc/letsencrypt
+      - ./docker/certbot/www:/var/www/certbot
+    networks:
+      - tgeip_net
+    depends_on:
+      - web
+
+networks:
+  tgeip_net:
+    driver: bridge
+
+volumes:
+  pgdata_prod:

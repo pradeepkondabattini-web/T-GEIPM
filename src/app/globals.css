@@ -1,0 +1,751 @@
+/* ============================================================
+   T-GEIP GLOBAL STYLES
+   Telangana Government Design System
+   Reference: telangana.gov.in / meeseva.gov.in
+   @import rules MUST come before all other rules
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================
+   TELANGANA GOVERNMENT COLOR TOKENS
+   Source: telangana.gov.in, meeseva.gov.in, tgeip official palette
+============================= */
+:root {
+  /* === PRIMARY: Government Navy Blue === */
+  --color-navy:        #0d1b6e;        /* Deep navy — header banners */
+  --color-navy-light:  #1a2f9c;        /* Lighter navy */
+  --color-navy-dark:   #060d40;        /* Darkest navy */
+
+  /* === SECONDARY: Government Green === */
+  --color-green:       #2e7d32;        /* Official TG green */
+  --color-green-light: #388e3c;        /* Hover green */
+  --color-green-dark:  #1b5e20;        /* Dark green */
+  --color-green-bg:    #e8f5e9;        /* Green tint background */
+  --color-green-muted: #c8e6c9;        /* Light green border */
+
+  /* === ACCENT: Saffron/Orange (Telangana flag color) === */
+  --color-saffron:     #e65100;        /* Saffron orange */
+  --color-saffron-mid: #f57c00;        /* Mid orange */
+  --color-saffron-light: #fff3e0;      /* Orange tint */
+
+  /* === GOLD: Accent highlights === */
+  --color-gold:        #f9a825;
+
+  /* === SURFACE / BACKGROUNDS === */
+  --color-surface:     #ffffff;        /* Page background */
+  --color-surface-50:  #f8f9fa;        /* Section background */
+  --color-surface-100: #f0f2f5;        /* Card background */
+  --color-surface-200: #e8eaf0;        /* Border background */
+
+  /* === BORDERS === */
+  --color-border:      #dee2e6;
+  --color-border-light:#e9ecef;
+  --color-border-navy: rgba(13,27,110,0.15);
+
+  /* === TEXT === */
+  --color-text:        #1a1a2e;        /* Primary text */
+  --color-text-muted:  #495057;        /* Secondary text */
+  --color-text-light:  #6c757d;        /* Light text */
+  --color-text-white:  #ffffff;
+
+  /* === RADIUS === */
+  --radius:            0.375rem;       /* Government: tighter radius */
+  --radius-lg:         0.5rem;
+  --radius-xl:         0.75rem;
+
+  /* === SHADOWS === */
+  --shadow-sm:         0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:         0 4px 12px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-lg:         0 8px 24px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-navy:       0 4px 20px rgba(13,27,110,0.18);
+}
+
+/* ============================
+   RESET & BASE
+============================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  background: var(--color-surface-50);
+  color: var(--color-text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ============================
+   SCROLLBAR
+============================= */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface-100); }
+::-webkit-scrollbar-thumb { background: rgba(46,125,50,0.4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-green); }
+
+/* ============================
+   TELANGANA GOVERNMENT HEADER STYLE
+============================= */
+.tg-banner {
+  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: white;
+  padding: 0.625rem 1.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  border-bottom: 3px solid var(--color-saffron);
+}
+
+.tg-header {
+  background: #ffffff;
+  border-bottom: 2px solid var(--color-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.tg-logo-text {
+  font-family: 'Teko', 'Noto Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-navy);
+  letter-spacing: 0.04em;
+}
+
+.tg-logo-sub {
+  font-size: 0.7rem;
+  color: var(--color-green);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================
+   GLASS (repurposed as government panel)
+============================= */
+.glass {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.glass-light {
+  background: rgba(232, 245, 233, 0.6);
+  border: 1px solid var(--color-green-muted);
+}
+
+/* ============================
+   CARD STYLES
+============================= */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(46,125,50,0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.card-navy {
+  background: var(--color-navy);
+  color: white;
+  border: none;
+}
+
+.card-green {
+  background: var(--color-green);
+  color: white;
+  border: none;
+}
+
+.card-glow {
+  box-shadow: var(--shadow-navy);
+}
+
+/* ============================
+   GRADIENT TEXT
+============================= */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-brand {
+  background: linear-gradient(135deg, var(--color-navy-light) 0%, var(--color-navy) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================
+   BUTTONS
+============================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  transition: all 0.18s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  font-family: 'Noto Sans', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.btn:active { transform: scale(0.98); }
+
+/* Primary: Navy Blue */
+.btn-primary {
+  background: var(--color-navy);
+  color: white;
+  padding: 0.5625rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(13,27,110,0.25);
+}
+.btn-primary:hover {
+  background: var(--color-navy-light);
+  box-shadow: 0 4px 16px rgba(13,27,110,0.35);
+}
+
+/* Secondary: Green */
+.btn-secondary {
+  background: var(--color-green);
+  color: white;
+  padding: 0.5625rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(46,125,50,0.25);
+}
+.btn-secondary:hover {
+  background: var(--color-green-dark);
+  box-shadow: 0 4px 16px rgba(46,125,50,0.35);
+}
+
+/* Outline Navy */
+.btn-outline {
+  background: transparent;
+  color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  padding: 0.5rem 1.25rem;
+}
+.btn-outline:hover {
+  background: var(--color-navy);
+  color: white;
+}
+
+/* Danger */
+.btn-danger {
+  background: #c62828;
+  color: white;
+  padding: 0.5625rem 1.25rem;
+}
+.btn-danger:hover { background: #b71c1c; }
+
+/* Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  padding: 0.5625rem 1.25rem;
+  border: 1px solid var(--color-border);
+}
+.btn-ghost:hover {
+  background: var(--color-surface-100);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+/* Saffron accent */
+.btn-saffron {
+  background: var(--color-saffron);
+  color: white;
+  padding: 0.5625rem 1.25rem;
+}
+.btn-saffron:hover { background: #bf360c; }
+
+.btn-sm { padding: 0.375rem 0.875rem; font-size: 0.75rem; }
+.btn-lg { padding: 0.75rem 1.75rem; font-size: 0.9375rem; }
+
+/* ============================
+   BADGE / CHIPS
+============================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.625rem;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.badge-green  { background: #e8f5e9; color: #1b5e20; border-color: #a5d6a7; }
+.badge-yellow { background: #fffde7; color: #f57f17; border-color: #fff176; }
+.badge-red    { background: #ffebee; color: #b71c1c; border-color: #ef9a9a; }
+.badge-blue   { background: #e8eaf6; color: #1a237e; border-color: #9fa8da; }
+.badge-brand  { background: #e8eaf6; color: #0d1b6e; border-color: #9fa8da; }
+.badge-teal   { background: #e0f2f1; color: #004d40; border-color: #80cbc4; }
+.badge-orange { background: #fff3e0; color: #e65100; border-color: #ffcc02; }
+.badge-gray   { background: #f5f5f5; color: #424242; border-color: #bdbdbd; }
+.badge-navy   { background: var(--color-navy); color: white; border-color: var(--color-navy-dark); }
+
+/* ============================
+   INPUT STYLES
+============================= */
+.input {
+  width: 100%;
+  padding: 0.5625rem 0.875rem;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.18s ease;
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.input:focus {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+}
+
+.input::placeholder { color: #adb5bd; }
+.input-group { display: flex; flex-direction: column; gap: 0.375rem; }
+.input-label { font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); letter-spacing: 0.01em; }
+.input-error { font-size: 0.75rem; color: #c62828; }
+
+/* ============================
+   SIDEBAR NAV — Government Style
+============================= */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 2px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  transition: transform 0.3s ease;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+}
+
+.main-content {
+  margin-left: 260px;
+  min-height: 100vh;
+  background: var(--color-surface-50);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-size: 0.8375rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: var(--color-navy);
+  background: var(--color-surface-100);
+}
+
+.nav-item.active {
+  color: var(--color-navy);
+  background: #e8eaf6;
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 70%;
+  background: var(--color-navy);
+  border-radius: 0 2px 2px 0;
+}
+
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+
+/* ============================
+   STAT CARD — Government KPI
+============================= */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--color-navy);
+  border-radius: 2px 0 0 2px;
+}
+
+.stat-card.brand::before  { background: var(--color-navy); }
+.stat-card.teal::before   { background: var(--color-green); }
+.stat-card.gold::before   { background: var(--color-gold); }
+.stat-card.red::before    { background: #c62828; }
+.stat-card.green::before  { background: var(--color-green); }
+.stat-card.saffron::before{ background: var(--color-saffron); }
+
+.stat-card:hover {
+  border-color: rgba(13,27,110,0.25);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ============================
+   DATA TABLE — Government Style
+============================= */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8375rem;
+}
+
+.data-table th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: var(--color-green);
+  border-bottom: 2px solid var(--color-green-dark);
+}
+
+.data-table th:first-child { border-radius: 0; }
+.data-table th:last-child  { border-radius: 0; }
+
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text);
+}
+
+.data-table tbody tr:hover {
+  background: #f3f4fa;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--color-surface-50);
+}
+
+.data-table tbody tr:nth-child(even):hover {
+  background: #f3f4fa;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ============================
+   PROGRESS BAR
+============================= */
+.progress-bar {
+  height: 8px;
+  background: var(--color-surface-200);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s ease;
+  background: linear-gradient(90deg, var(--color-navy), var(--color-green));
+}
+
+/* ============================
+   MODAL / DIALOG
+============================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(2px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 1.75rem;
+  width: 90%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+}
+
+/* ============================
+   ANIMATIONS
+============================= */
+@keyframes fadeIn     { from { opacity: 0; }                          to { opacity: 1; } }
+@keyframes slideUp    { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown  { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(46,125,50,0.2); }
+  50% { box-shadow: 0 0 16px rgba(46,125,50,0.4); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in    { animation: fadeIn 0.4s ease-out; }
+.animate-slide-up   { animation: slideUp 0.35s ease-out; }
+.animate-slide-right{ animation: slideRight 0.35s ease-out; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-spin       { animation: spin 1s linear infinite; }
+
+/* ============================
+   GOVERNMENT SECTION BANNERS
+============================= */
+.section-banner {
+  background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-navy-light) 100%);
+  color: white;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-left: 4px solid var(--color-saffron);
+}
+
+.section-banner-green {
+  background: var(--color-green);
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ============================
+   TABS — Government Style
+============================= */
+.tab-list {
+  display: flex;
+  gap: 0;
+  background: var(--color-surface-100);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 3px;
+  overflow: hidden;
+}
+
+.tab-item {
+  flex: 1;
+  padding: 0.5rem 0.875rem;
+  border-radius: calc(var(--radius) - 2px);
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: none;
+  background: transparent;
+  letter-spacing: 0.01em;
+}
+
+.tab-item.active {
+  background: var(--color-navy);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-item:hover:not(.active) {
+  color: var(--color-navy);
+  background: rgba(13,27,110,0.06);
+}
+
+/* ============================
+   TIMELINE — Process steps
+============================= */
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-navy), var(--color-green), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0.5rem;
+  top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-navy);
+  background: white;
+}
+
+.timeline-dot.completed {
+  background: var(--color-green);
+  border-color: var(--color-green-dark);
+}
+
+/* ============================
+   NOTIFICATION DOT
+============================= */
+.notification-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-saffron);
+  border-radius: 50%;
+  border: 1.5px solid white;
+  animation: pulse 2s infinite;
+}
+
+/* ============================
+   SELECT DROPDOWN
+============================= */
+select.input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.25rem;
+  padding-right: 2.5rem;
+}
+
+/* ============================
+   HEATMAP
+============================= */
+.heatmap-cell {
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.heatmap-cell:hover { transform: scale(1.1); z-index: 1; box-shadow: var(--shadow-sm); }
+
+/* ============================
+   SCORE RING
+============================= */
+.score-ring-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================
+   GOVERNMENT IDENTITY STRIP (top of portal)
+============================= */
+.gov-identity-strip {
+  background: var(--color-navy-dark);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.7rem;
+  padding: 0.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ============================
+   UTILITY OVERRIDES for light theme
+============================= */
+.text-white     { color: #ffffff !important; }
+.text-navy      { color: var(--color-navy) !important; }
+.text-green     { color: var(--color-green) !important; }
+.text-saffron   { color: var(--color-saffron) !important; }
+.text-muted     { color: var(--color-text-muted) !important; }
+
+.bg-navy        { background: var(--color-navy) !important; color: white; }
+.bg-green       { background: var(--color-green) !important; color: white; }
+.bg-saffron     { background: var(--color-saffron) !important; color: white; }
+.bg-navy-light  { background: var(--color-navy-light) !important; color: white; }
+.bg-green-light { background: var(--color-green-bg) !important; }
+
+.border-navy    { border-color: var(--color-navy) !important; }
+.border-green   { border-color: var(--color-green) !important; }
+
+/* Recharts overrides for light theme */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(0,0,0,0.06) !important;
+}
+
+/* ============================
+   PRINT STYLES
+============================= */
+@media print {
+  .sidebar, header, .btn { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+  body { background: white; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
